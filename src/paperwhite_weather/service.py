@@ -325,6 +325,7 @@ def _iso(value: datetime | None) -> str | None:
 
 
 def _png_bytes(image: Image.Image) -> bytes:
+    image=image.rotate(180)
     buffer = BytesIO()
     image.save(buffer, format="PNG", optimize=True)
     return buffer.getvalue()
